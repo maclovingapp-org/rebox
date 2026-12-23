@@ -1,0 +1,4 @@
+// User-visible version (CFBundleShortVersionString), MAJOR.MINOR.PATCH.
+MARKETING_VERSION = 1.2.1
+// Build number (CFBundleVersion). Never shown anywhere; release builds get theirs from Macloving.
+CURRENT_PROJECT_VERSION = 1

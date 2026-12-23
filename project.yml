@@ -1,0 +1,74 @@
+name: Rebox
+options:
+  bundleIdPrefix: com.macloving
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: false
+  xcodeVersion: "27.0"
+  developmentLanguage: en
+
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+
+packages:
+  ReboxKit:
+    path: Packages/ReboxKit
+  # From GitHub, not the local checkout: releases build from a clean clone elsewhere on disk.
+  MaclovingKit:
+    url: https://github.com/maclovingapp-org/macloving-kit
+    from: 1.0.0
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0
+
+targets:
+  Rebox:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
+    dependencies:
+      - package: ReboxKit
+        product: ReboxCore
+      - package: ReboxKit
+        product: ReboxUI
+      - package: MaclovingKit
+        product: MaclovingKit
+      - package: MaclovingKit
+        product: MaclovingOnboarding
+      - package: Sparkle
+        product: Sparkle
+    postBuildScripts:
+      - name: Thin embedded frameworks to arm64
+        script: '"$SRCROOT/script/thin-frameworks.sh"'
+        basedOnDependencyAnalysis: false
+        showEnvVars: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.macloving.rebox
+        PRODUCT_NAME: Rebox
+        INFOPLIST_FILE: App/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Resources/Rebox.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: YES
+        ENABLE_APP_SANDBOX: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+
+schemes:
+  Rebox:
+    build:
+      targets:
+        Rebox: all
+    run:
+      config: Debug
+    profile:
+      config: Release
+    archive:
+      config: Release

@@ -1,0 +1,11 @@
+
+._*
+.build/
+.DS_Store
+.serena/
+.swiftpm/
+*.xcuserstate
+build/
+DerivedData/
+graphify-out/
+xcuserdata/

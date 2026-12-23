@@ -1,0 +1,436 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0201685587CC9F09AD452168 /* ReboxUI in Frameworks */ = {isa = PBXBuildFile; productRef = 0861A63CC6252397D6EFC6FB /* ReboxUI */; };
+		55B05FDD91CC47F24A5924CB /* MaclovingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 57B146AB6B387EBF8E5DA623 /* MaclovingKit */; };
+		64F47C7B0547A621D62822B9 /* ReboxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5016E57741A7C533A5164F1 /* ReboxApp.swift */; };
+		80C0E617516D3F451148EEE9 /* MaclovingOnboarding in Frameworks */ = {isa = PBXBuildFile; productRef = B2897B25B8F79F31DE559AD7 /* MaclovingOnboarding */; };
+		A4FE7D714652AE243254D1B4 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = BA4B78B36C3D923D84CE074E /* Sparkle */; };
+		A9ACCBCC438564351B2A6AFE /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4709433D7063F346C146DA87 /* AppIcon.icon */; };
+		DE97B13B8B5044A45E93BA88 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5ED9858FDA823906CF72AE45 /* Assets.xcassets */; };
+		EBC02409881DA142B4001501 /* ReboxCore in Frameworks */ = {isa = PBXBuildFile; productRef = 4008AF5BD2EF5A05F87123A3 /* ReboxCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		2C5DCBA9DEEBC631CBB1922B /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
+		377316CEB3139FF166B0B445 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Release.xcconfig; sourceTree = "<group>"; };
+		4709433D7063F346C146DA87 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		5ED9858FDA823906CF72AE45 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BD9F1A6FB4B1A8573C1D786B /* ReboxKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ReboxKit; path = Packages/ReboxKit; sourceTree = SOURCE_ROOT; };
+		D5016E57741A7C533A5164F1 /* ReboxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReboxApp.swift; sourceTree = "<group>"; };
+		FDECE7406FD69CB961BAB559 /* Rebox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Rebox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		13E5837769443214E0945EFC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EBC02409881DA142B4001501 /* ReboxCore in Frameworks */,
+				0201685587CC9F09AD452168 /* ReboxUI in Frameworks */,
+				55B05FDD91CC47F24A5924CB /* MaclovingKit in Frameworks */,
+				80C0E617516D3F451148EEE9 /* MaclovingOnboarding in Frameworks */,
+				A4FE7D714652AE243254D1B4 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2BAEFC64116281CEBA527E06 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B928E55C85AD08C84E303406 /* Resources */,
+				EF37915434FA186F0CF9721A /* Sources */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		32C88F256660B140BCEDFC26 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				2C5DCBA9DEEBC631CBB1922B /* Debug.xcconfig */,
+				377316CEB3139FF166B0B445 /* Release.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		550DC5E71338168B959A3967 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				BD9F1A6FB4B1A8573C1D786B /* ReboxKit */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		723EB7BCDBA634F9F246EA08 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FDECE7406FD69CB961BAB559 /* Rebox.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A11B511BFCD2FF71E65949D0 = {
+			isa = PBXGroup;
+			children = (
+				2BAEFC64116281CEBA527E06 /* App */,
+				32C88F256660B140BCEDFC26 /* Config */,
+				550DC5E71338168B959A3967 /* Packages */,
+				723EB7BCDBA634F9F246EA08 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B928E55C85AD08C84E303406 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				4709433D7063F346C146DA87 /* AppIcon.icon */,
+				5ED9858FDA823906CF72AE45 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		EF37915434FA186F0CF9721A /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				D5016E57741A7C533A5164F1 /* ReboxApp.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FAD797F77BF4409E038EA823 /* Rebox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F892CEC50C1612644314F8B9 /* Build configuration list for PBXNativeTarget "Rebox" */;
+			buildPhases = (
+				A71F87600C1D89D5CC3CBE75 /* Sources */,
+				0A194F36211BF81E0BAECAC8 /* Resources */,
+				13E5837769443214E0945EFC /* Frameworks */,
+				CFBADB1D350AF6509DBE26AC /* Thin embedded frameworks to arm64 */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Rebox;
+			packageProductDependencies = (
+				4008AF5BD2EF5A05F87123A3 /* ReboxCore */,
+				0861A63CC6252397D6EFC6FB /* ReboxUI */,
+				57B146AB6B387EBF8E5DA623 /* MaclovingKit */,
+				B2897B25B8F79F31DE559AD7 /* MaclovingOnboarding */,
+				BA4B78B36C3D923D84CE074E /* Sparkle */,
+			);
+			productName = Rebox;
+			productReference = FDECE7406FD69CB961BAB559 /* Rebox.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A6E968F966CD50F404462753 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					FAD797F77BF4409E038EA823 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 9CA1F0B66CAAA78F842EF2B2 /* Build configuration list for PBXProject "Rebox" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A11B511BFCD2FF71E65949D0;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				FBEFE7E0F4A51B261EBF1634 /* XCRemoteSwiftPackageReference "MaclovingKit" */,
+				654DF6EFA6EAABB8B3253265 /* XCRemoteSwiftPackageReference "Sparkle" */,
+				4B02205259DD94C5FC006598 /* XCLocalSwiftPackageReference "Packages/ReboxKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 723EB7BCDBA634F9F246EA08 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FAD797F77BF4409E038EA823 /* Rebox */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0A194F36211BF81E0BAECAC8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9ACCBCC438564351B2A6AFE /* AppIcon.icon in Resources */,
+				DE97B13B8B5044A45E93BA88 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		CFBADB1D350AF6509DBE26AC /* Thin embedded frameworks to arm64 */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Thin embedded frameworks to arm64";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/script/thin-frameworks.sh\"";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A71F87600C1D89D5CC3CBE75 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				64F47C7B0547A621D62822B9 /* ReboxApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1AFF721DE7F97C3AF9420973 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2C5DCBA9DEEBC631CBB1922B /* Debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		3B6098452DFB167FE8724EBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Rebox.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.rebox;
+				PRODUCT_NAME = Rebox;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		9147DE2D967637259A8CE3CF /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 377316CEB3139FF166B0B445 /* Release.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		E01392AC2FA389EB637ECF05 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Resources/Rebox.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.macloving.rebox;
+				PRODUCT_NAME = Rebox;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9CA1F0B66CAAA78F842EF2B2 /* Build configuration list for PBXProject "Rebox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1AFF721DE7F97C3AF9420973 /* Debug */,
+				9147DE2D967637259A8CE3CF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F892CEC50C1612644314F8B9 /* Build configuration list for PBXNativeTarget "Rebox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B6098452DFB167FE8724EBB /* Debug */,
+				E01392AC2FA389EB637ECF05 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4B02205259DD94C5FC006598 /* XCLocalSwiftPackageReference "Packages/ReboxKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ReboxKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		654DF6EFA6EAABB8B3253265 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.0;
+			};
+		};
+		FBEFE7E0F4A51B261EBF1634 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/maclovingapp-org/macloving-kit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0861A63CC6252397D6EFC6FB /* ReboxUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ReboxUI;
+		};
+		4008AF5BD2EF5A05F87123A3 /* ReboxCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ReboxCore;
+		};
+		57B146AB6B387EBF8E5DA623 /* MaclovingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FBEFE7E0F4A51B261EBF1634 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingKit;
+		};
+		B2897B25B8F79F31DE559AD7 /* MaclovingOnboarding */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = FBEFE7E0F4A51B261EBF1634 /* XCRemoteSwiftPackageReference "MaclovingKit" */;
+			productName = MaclovingOnboarding;
+		};
+		BA4B78B36C3D923D84CE074E /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 654DF6EFA6EAABB8B3253265 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A6E968F966CD50F404462753 /* Project object */;
+}
