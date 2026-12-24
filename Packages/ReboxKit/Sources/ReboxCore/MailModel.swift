@@ -128,6 +128,8 @@ public final class MailModel {
     @ObservationIgnored private var syncTasks: [UUID: (id: UUID, full: Bool, task: Task<Void, Never>)] = [:]
     /// Threads being changed right now (count), and when each was last changed, so a sync that started earlier can't undo it.
     @ObservationIgnored private var inFlight: [ItemKey: Int] = [:]
+    /// The last request about each thread. The next one waits for it, so Undo can't overtake what it undoes.
+    @ObservationIgnored private var lastRequest: [ItemKey: Task<Void, Never>] = [:]
     @ObservationIgnored private var changedAt: [ItemKey: Date] = [:]
     private var moreThreads: [ItemKey: Bool] = [:]
     private var moreEmails: [String: Bool] = [:]
@@ -629,7 +631,7 @@ public final class MailModel {
             inFlight[thread.key, default: 0] += 1
         }
         if let text { self.notice = Notice(text: text, isError: false, canUndo: undoable && !undo.isEmpty) }
-        Task {
+        inOrder(affected.map(\.key)) { [self] in
             var failure: Error?
             for thread in affected {
                 do {
@@ -638,11 +640,26 @@ public final class MailModel {
                     if let saved = threads[thread.key] { await store.save(threads: [saved]) }
                 } catch {
                     failure = error
-                    apply(ThreadChange(read: change.read == nil ? nil : thread.read, folder: change.folder == nil ? nil : thread.folder), to: thread.key)
+                    // A later change to the same thread is still on its way and decides instead.
+                    if inFlight[thread.key] == 1 { apply(ThreadChange(read: change.read == nil ? nil : thread.read, folder: change.folder == nil ? nil : thread.folder), to: thread.key) }
                 }
                 inFlight[thread.key] = inFlight[thread.key].flatMap { $0 > 1 ? $0 - 1 : nil }
             }
             if let failure { report(failure) }
+        }
+    }
+
+    /// Runs `work` once the earlier requests about these threads are done.
+    private func inOrder(_ keys: [ItemKey], _ work: @escaping @MainActor () async -> Void) {
+        let earlier = keys.compactMap { lastRequest[$0] }
+        let task = Task {
+            for request in earlier { await request.value }
+            await work()
+        }
+        for key in keys { lastRequest[key] = task }
+        Task {
+            await task.value
+            for key in keys where lastRequest[key] == task { lastRequest[key] = nil }
         }
     }
 
@@ -703,7 +720,7 @@ public final class MailModel {
         let new = had ? current.labels.filter { $0.id != label.id } : current.labels + [label]
         threads[thread.key]?.labels = new
         inFlight[thread.key, default: 0] += 1
-        Task {
+        inOrder([thread.key]) { [self] in
             do {
                 try await client(thread.account).setLabels(inbox: thread.inboxID, thread: thread.id, labels: new.map(\.id))
                 changedAt[thread.key] = Date()

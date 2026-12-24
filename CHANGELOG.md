@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.2 (2026-12-24)
+
+- A crafted message can no longer connect out to show it was opened when images are off.
+- Badly made messages can no longer freeze Rebox.
+- Undo always waits for the change it undoes.
+- Attachment names can no longer hide the real type of a file.
+
 ## 1.2.1 (2026-12-19)
 
 - New icon: mail in an orange glass folder.

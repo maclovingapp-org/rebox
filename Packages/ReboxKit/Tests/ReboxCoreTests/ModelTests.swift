@@ -251,6 +251,21 @@ struct Rig {
         #expect(rig.model.totalUnread == 3)
     }
 
+    @Test func undoWaitsForTheChangeItUndoes() async throws {
+        let rig = Rig()
+        try await rig.connect([thread("a")])
+        rig.fake.clearCalls()
+        rig.fake.latency = .milliseconds(50)
+        rig.model.archive(rig.model.threads.values.map { $0 })
+        rig.model.undoLastChange()
+        try await Task.sleep(for: .milliseconds(30))
+        #expect(rig.fake.calls == ["update a folder=archive"], "the second request must not be on its way yet")
+        try await Task.sleep(for: .milliseconds(150))
+        #expect(rig.fake.calls == ["update a folder=archive", "update a folder=inbox"])
+        #expect(rig.fake.threadList[0].folder == .inbox)
+        #expect(rig.ids == ["a"])
+    }
+
     @Test func putsAFailedChangeBack() async throws {
         let rig = Rig()
         try await rig.connect([thread("a")])

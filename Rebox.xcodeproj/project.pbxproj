@@ -393,7 +393,7 @@
 			repositoryURL = "https://github.com/sparkle-project/Sparkle";
 			requirement = {
 				kind = exactVersion;
-				version = 2.10.0;
+				version = 2.11.1;
 			};
 		};
 		FBEFE7E0F4A51B261EBF1634 /* XCRemoteSwiftPackageReference "MaclovingKit" */ = {

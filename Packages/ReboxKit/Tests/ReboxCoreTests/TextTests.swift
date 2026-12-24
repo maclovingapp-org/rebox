@@ -66,4 +66,38 @@ import Testing
         #expect(MailText.tidy("Cut off <https://a.example/lo") == "Cut off")
         #expect(MailText.tidy("Cost (about $5) [draft]") == "Cost (about $5) [draft]")
     }
+
+    @Test func removedTagsCannotFormANewOne() {
+        for html in ["<li<link>nk rel=preconnect href='https://t.co'>", "<<base>link rel=dns-prefetch href='//t.co'>", "<LINK/rel=preload href='https://t.co'>",
+                     "<me<meta>ta http-equiv=refresh content='0;url=https://t.co'>", "<link rel=preconnect href='https://t.co'"] {
+            let body = EmailHTML.page(html, allowsRemote: true).components(separatedBy: "<body>")[1]
+            #expect(body.range(of: "<(link|base|meta)\\b", options: [.regularExpression, .caseInsensitive]) == nil, "\(html)")
+        }
+        #expect(EmailHTML.page("<p>é <linked>x</linked></p>", allowsRemote: false).contains("<p>é <linked>x</linked></p>"))
+        #expect(EmailHTML.hasRemoteContent("<img srcset='https://a.co/p.png 2x'>"))
+    }
+
+    @Test func plainTextOfOddMessages() {
+        #expect(MailText.plainText(html: "a<br>b<BR />c<!-- <p>x</p> -->d<style>never closed") == "a\nb\ncdnever closed")
+        #expect(MailText.plainText(html: "1 < 2") == "1 < 2")
+        #expect(MailText.plainText(html: "<HEAD><title>t</title></HEAD><header>Top</header><td>é</td>") == "Topé")
+    }
+
+    @Test(.timeLimit(.minutes(1))) func aMessageMadeToBeSlowIsQuick() {
+        for piece in ["<style ", "<style>", "<!-- ", "<", "<script><head>"] {
+            _ = MailText.snippet(text: nil, html: String(repeating: piece, count: 200_000))
+        }
+        _ = EmailHTML.page(String(repeating: "<link ", count: 200_000), allowsRemote: false)
+    }
+
+    @Test func attachmentNamesAreSafe() {
+        func name(_ raw: String?) -> String { Attachment(id: "1", filename: raw, size: nil, contentType: nil, contentDisposition: nil).displayName }
+        #expect(name("report.pdf") == "report.pdf")
+        #expect(name("../../Library/LaunchAgents/x.plist") == "x.plist")
+        #expect(name("invoice\u{202E}fdp.exe") == "invoicefdp.exe")
+        #expect(name("..") == "Attachment")
+        #expect(name(".zshrc\n") == "zshrc")
+        #expect(name("Übersicht 2026.xlsx") == "Übersicht 2026.xlsx")
+        #expect(name(nil) == "Attachment")
+    }
 }

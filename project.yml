@@ -22,7 +22,7 @@ packages:
     from: 1.0.0
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
-    exactVersion: 2.10.0
+    exactVersion: 2.11.1
 
 targets:
   Rebox:

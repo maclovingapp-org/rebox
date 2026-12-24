@@ -129,7 +129,18 @@ public struct Attachment: Codable, Identifiable, Hashable, Sendable {
         self.contentDisposition = contentDisposition
     }
 
-    public var displayName: String { filename ?? "Attachment" }
+    /// The sender's name for the file, safe to show and to offer in a save panel. Control characters and marks that
+    /// reverse the text (which make "exe.pdf" out of "fdp.exe") are left out, and so is any folder.
+    public var displayName: String {
+        let name = String(String.UnicodeScalarView((filename ?? "").unicodeScalars.filter {
+            $0.properties.generalCategory != .control && !(0x202A ... 0x202E).contains($0.value) && !(0x2066 ... 0x2069).contains($0.value)
+                && $0.value != 0x200E && $0.value != 0x200F
+        }))
+        let last = name.split(whereSeparator: { $0 == "/" || $0 == "\\" }).last.map(String.init) ?? ""
+        // A leading dot would hide the saved file.
+        let visible = last.drop { $0 == "." || $0.isWhitespace }.trimmingCharacters(in: .whitespaces)
+        return visible.isEmpty ? "Attachment" : visible
+    }
 }
 
 /// One message of a thread, body included.

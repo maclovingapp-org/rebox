@@ -79,13 +79,7 @@ public enum MailText {
 
     /// A readable plain-text version of an HTML body.
     public static func plainText(html: String) -> String {
-        var text = html
-        for pattern in ["<!--[\\s\\S]*?-->", "<(style|script|head|title)\\b[\\s\\S]*?</\\1>"] {
-            text = text.replacingOccurrences(of: pattern, with: "", options: [.regularExpression, .caseInsensitive])
-        }
-        text = text.replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
-        text = text.replacingOccurrences(of: "<br\\s*/?>|</(p|div|tr|li|h[1-6]|table)>", with: "\n", options: [.regularExpression, .caseInsensitive])
-        text = text.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+        var text = visibleText(html)
         for (entity, value) in [("&nbsp;", " "), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&#39;", "'"), ("&rsquo;", "’"), ("&zwnj;", ""), ("&amp;", "&")] {
             text = text.replacingOccurrences(of: entity, with: value)
         }
@@ -93,6 +87,72 @@ public enum MailText {
         return lines.joined(separator: "\n")
             .replacingOccurrences(of: "\n{3,}", with: "\n\n", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// The text between the tags, with line breaks where blocks end. One pass over the bytes: patterns that look for a
+    /// closing tag from every opening one take minutes on a message made for it.
+    private static func visibleText(_ html: String) -> String {
+        let bytes = Array(html.utf8)
+        let hidden: Set<String> = ["style", "script", "head", "title"]
+        let breaking: Set<String> = ["/p", "/div", "/tr", "/li", "/table", "/h1", "/h2", "/h3", "/h4", "/h5", "/h6", "br", "br/"]
+        var out: [UInt8] = []
+        out.reserveCapacity(min(bytes.count, 1 << 20))
+        var i = 0
+        // Closing tags known not to be in the rest of the message, so they aren't looked for again.
+        var missing: Set<String> = []
+
+        func find(_ wanted: [UInt8], from start: Int) -> Int? {
+            guard let first = wanted.first, bytes.count >= wanted.count else { return nil }
+            var j = start
+            while j + wanted.count <= bytes.count {
+                if bytes[j] == first, (1 ..< wanted.count).allSatisfy({ k in
+                    let b = bytes[j + k]
+                    return (b >= 0x41 && b <= 0x5A ? b | 0x20 : b) == wanted[k]
+                }) { return j }
+                j += 1
+            }
+            return nil
+        }
+
+        while i < bytes.count {
+            let b = bytes[i]
+            guard b == 0x3C else {
+                if b == 0x20 || (b >= 0x09 && b <= 0x0D) {
+                    if out.last != 0x20 { out.append(0x20) }
+                } else {
+                    out.append(b)
+                }
+                i += 1
+                continue
+            }
+            if bytes[i...].starts(with: Array("<!--".utf8)), !missing.contains("--"), let end = find(Array("-->".utf8), from: i + 4) {
+                i = end + 3
+                continue
+            } else if bytes[i...].starts(with: Array("<!--".utf8)) {
+                missing.insert("--")
+            }
+            var end = i + 1
+            var name: [UInt8] = []
+            while end < bytes.count, name.count < 8, bytes[end] == 0x2F || (bytes[end] >= 0x30 && bytes[end] <= 0x39) || ((bytes[end] | 0x20) >= 0x61 && (bytes[end] | 0x20) <= 0x7A) {
+                name.append(bytes[end] >= 0x41 && bytes[end] <= 0x5A ? bytes[end] | 0x20 : bytes[end])
+                end += 1
+            }
+            let tag = String(decoding: name, as: UTF8.self)
+            if hidden.contains(tag), !missing.contains(tag) {
+                if let close = find(Array("</\(tag)>".utf8), from: end) {
+                    i = close + tag.utf8.count + 3
+                    continue
+                }
+                missing.insert(tag)
+            }
+            while end < bytes.count, bytes[end] != 0x3E { end += 1 }
+            // A "<" that no ">" follows is only a character, and so is everything after it.
+            guard end < bytes.count else { out.append(contentsOf: bytes[i...]); break }
+            guard end > i + 1 else { out.append(b); i += 1; continue }
+            if breaking.contains(tag) { out.append(0x0A) }
+            i = end + 1
+        }
+        return String(decoding: out, as: UTF8.self)
     }
 
     /// The HTML version of a message written as plain text.

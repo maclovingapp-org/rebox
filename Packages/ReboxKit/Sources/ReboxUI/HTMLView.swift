@@ -8,7 +8,7 @@ public enum EmailHTML {
     public static func page(_ html: String, allowsRemote: Bool) -> String {
         // <link> can make connections (dns-prefetch, preload) that a content policy doesn't cover.
         // <base> and <meta> refreshes could redirect the page.
-        let cleaned = html.replacingOccurrences(of: "<(link|base|meta)\\b[^>]*>", with: "", options: [.regularExpression, .caseInsensitive])
+        let cleaned = withoutTags(["link", "base", "meta"], in: html)
         let remote = allowsRemote ? " https:" : ""
         let policy = "default-src 'none'; img-src data:\(remote); style-src 'unsafe-inline'\(remote); font-src data:\(remote); form-action 'none'; frame-src 'none'; base-uri 'none'"
         return """
@@ -26,8 +26,34 @@ public enum EmailHTML {
         """
     }
 
+    /// The HTML without the start tags of these elements. Each leaves a space, or the text on both sides could join
+    /// into the very tag that was taken out (`<li<link>nk rel=preconnect …>`).
+    static func withoutTags(_ names: [String], in html: String) -> String {
+        let bytes = Array(html.utf8)
+        let names = names.map { Array($0.utf8) }
+        func isName(_ b: UInt8) -> Bool { (b | 0x20) >= 0x61 && (b | 0x20) <= 0x7A || b >= 0x30 && b <= 0x39 || b == 0x2D }
+        var out: [UInt8] = []
+        out.reserveCapacity(bytes.count)
+        var i = 0
+        while i < bytes.count {
+            if bytes[i] == 0x3C, let name = names.first(where: { name in
+                i + name.count < bytes.count && zip(name, bytes[(i + 1)...]).allSatisfy { $0 == $1 | 0x20 }
+                    && (i + 1 + name.count == bytes.count || !isName(bytes[i + 1 + name.count]))
+            }) {
+                i += 1 + name.count
+                while i < bytes.count, bytes[i] != 0x3E { i += 1 }
+                i += 1
+                out.append(0x20)
+            } else {
+                out.append(bytes[i])
+                i += 1
+            }
+        }
+        return String(decoding: out, as: UTF8.self)
+    }
+
     public static func hasRemoteContent(_ html: String) -> Bool {
-        html.range(of: "(src|background)\\s*=\\s*[\"']?\\s*https?:|url\\(\\s*[\"']?https?:|<link\\b", options: [.regularExpression, .caseInsensitive]) != nil
+        html.range(of: "(src|srcset|background)\\s*=\\s*[\"']?\\s*https?:|url\\(\\s*[\"']?https?:|<link\\b", options: [.regularExpression, .caseInsensitive]) != nil
     }
 }
 
